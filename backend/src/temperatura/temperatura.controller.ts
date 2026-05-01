@@ -6,24 +6,26 @@ export class TemperaturaController {
   constructor(private readonly service: ConversorService) {}
 
   @Get('celsius-para-fahrenheit/:valor')
-  getCelsiusParaFahrenheit(@Param('valor', ParseFloatPipe) valor: number) {
-    return {
-      resultado: this.service.celsiusParaFahrenheit(valor),
-      unidade: '°F',
-    };
+getCelsiusParaFahrenheit(@Param('valor', ParseFloatPipe) valor: number) {
+  return {
+    resultado: this.service.celsiusParaFahrenheit(valor),
+    unidade: '°F',
+  };
 }
-  @Get('metros-quadrados-para-acres/:valor')
-  getAcres(@Param('valor', ParseFloatPipe) valor: number) {
-    return {
-      resultado: this.service.metrosQuadradosParaAcres(valor),
-      unidade: 'acres',
-    };
+
+@Get('celsius-para-kelvin/:valor')
+getCelsiusParaKelvin(@Param('valor', ParseFloatPipe) valor: number) {
+  return {
+    resultado: this.service.celsiusParaKelvin(valor),
+    unidade: 'K',
+  };
 }
-  @Get('metros-quadrados-para-pe/:valor')
-  getPe(@Param('valor', ParseFloatPipe) valor: number) {
-    return {
-      resultado: this.service.metrosQuadradosParaPeQuadrados(valor),
-      unidade: 'pe',
-    };
+
+@Get('fahrenheit-para-celsius/:valor')
+fahrenheitParaCelsius(@Param('valor', ParseFloatPipe) valor: number) {
+  return {
+    resultado: this.service.fahrenheitParaCelsius(valor),
+    unidade: '°C',
+  };
 }
-} 
+}
